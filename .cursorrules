@@ -1,0 +1,20 @@
+# .cursorrules 示例
+
+rules:
+  - id: java-naming-convention
+    description: Ensure Java code follows Google Java Style Guide naming conventions.
+    applies_to: ["**/*.java"]
+    prompt_prefix: |-
+      请严格遵循 Google Java Style Guide 的命名规范来生成 Java 代码。类名使用 PascalCase，方法名和变量名使用 camelCase，常量使用 SCREAMING_SNAKE_CASE。
+
+  - id: avoid-deprecated-apis
+    description: Avoid using deprecated Java APIs.
+    applies_to: ["**/*.java"]
+    prompt_prefix: |-
+      在生成 Java 代码时，请避免使用任何已废弃的 API。
+
+  - id: use-lombok-annotations
+    description: Prefer Lombok annotations for boilerplate code.
+    applies_to: ["**/*.java"]
+    prompt_prefix: |-
+      如果可能，请使用 Lombok 注解（如 @Data, @Builder, @Slf4j）来简化 Java 代码。

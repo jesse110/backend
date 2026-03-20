@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>用户注册</title>
+  <style>
+    body { font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial; margin: 0; background: #0b1220; color: #e6edf3; }
+    .wrap { max-width: 520px; margin: 56px auto; padding: 0 16px; }
+    .card { background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12); border-radius: 14px; padding: 20px; backdrop-filter: blur(8px); }
+    h1 { font-size: 20px; margin: 0 0 14px; }
+    label { display:block; margin: 12px 0 6px; font-size: 13px; opacity: 0.9; }
+    input { width: 100%; box-sizing: border-box; padding: 10px 12px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.18); background: rgba(0,0,0,0.25); color: #e6edf3; outline: none; }
+    input:focus { border-color: rgba(110,168,254,0.7); box-shadow: 0 0 0 3px rgba(110,168,254,0.15); }
+    button { margin-top: 14px; width: 100%; padding: 10px 12px; border-radius: 10px; border: 0; cursor: pointer; background: #2f81f7; color: white; font-weight: 600; }
+    button:disabled { opacity: 0.7; cursor: not-allowed; }
+    .hint { margin-top: 12px; font-size: 13px; opacity: 0.9; }
+    pre { white-space: pre-wrap; word-break: break-word; background: rgba(0,0,0,0.25); border: 1px solid rgba(255,255,255,0.12); padding: 10px; border-radius: 10px; }
+    a { color: #6ea8fe; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="card">
+      <h1>用户注册</h1>
+      <form id="form">
+        <label for="username">用户名（3-64）</label>
+        <input id="username" name="username" minlength="3" maxlength="64" required />
+
+        <label for="email">邮箱</label>
+        <input id="email" name="email" type="email" required />
+
+        <label for="password">密码（至少 8 位）</label>
+        <input id="password" name="password" type="password" minlength="8" maxlength="72" required />
+
+        <button id="btn" type="submit">注册</button>
+      </form>
+
+      <div class="hint">
+        Swagger 调试：<a href="/swagger-ui" target="_blank" rel="noreferrer">/swagger-ui</a>
+      </div>
+      <pre id="out">等待提交…</pre>
+    </div>
+  </div>
+
+  <script>
+    const form = document.getElementById('form');
+    const out = document.getElementById('out');
+    const btn = document.getElementById('btn');
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      btn.disabled = true;
+      out.textContent = '提交中…';
+      try {
+        const body = {
+          username: form.username.value,
+          email: form.email.value,
+          password: form.password.value
+        };
+        const resp = await fetch('/api/auth/register', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(body)
+        });
+        const text = await resp.text();
+        out.textContent = `HTTP ${resp.status}\n` + text;
+      } catch (err) {
+        out.textContent = String(err);
+      } finally {
+        btn.disabled = false;
+      }
+    });
+  </script>
+</body>
+</html>
+
